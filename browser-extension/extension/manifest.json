@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "WalletMaker: Wallet Generator for Solana, Bitcoin and Ethereum",
+  "short_name": "WalletMaker",
+  "version": "1.6.0",
+  "description": "Make Solana, Bitcoin and Ethereum wallets on your computer and save them to a text file. No account, tracking or network access.",
+  "minimum_chrome_version": "137",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["downloads"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Open WalletMaker",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+  }
+}

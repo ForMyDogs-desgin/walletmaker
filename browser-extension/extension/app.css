@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f5f6f8, #14161b);
+  --card: light-dark(#ffffff, #1d2027);
+  --line: light-dark(#d5d9e0, #343944);
+  --text: light-dark(#1a1d23, #e8eaef);
+  --dim: light-dark(#5a6270, #9ba3b2);
+  --accent: light-dark(#1f5fd0, #7fa8ff);
+  --on-accent: light-dark(#ffffff, #0c1530);
+  --warn-bg: light-dark(#fff3d6, #3a2e10);
+  --warn: light-dark(#7a4b00, #ffcf70);
+  --bad: light-dark(#b3261e, #ff8f86);
+  --on-bad: light-dark(#ffffff, #3a0a07);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 800px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 24px; margin: 0 0 16px; }
+h2 { font-size: 19px; margin: 0 0 12px; }
+p { margin: 0 0 12px; }
+.points { margin: 0 0 20px; padding-left: 20px; }
+.points li { margin-bottom: 10px; }
+#status { min-height: 24px; margin: 0 0 8px; color: var(--dim); overflow-wrap: anywhere; }
+#status.error { color: var(--bad); }
+.dim { color: var(--dim); font-size: 14px; }
+label { display: block; font-size: 14px; color: var(--dim); }
+input { display: block; width: 100%; margin-top: 4px; padding: 9px 11px; font: inherit; font-size: 16px; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+button { padding: 9px 16px; font: inherit; font-weight: 600; color: var(--on-accent); background: var(--accent); border: 1px solid var(--accent); border-radius: 8px; cursor: pointer; }
+button.plain { font-weight: 400; color: var(--text); background: transparent; border-color: var(--line); }
+button.danger { color: var(--on-bad); background: var(--bad); border-color: var(--bad); }
+button:disabled { opacity: 0.5; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.grow { flex: 1 1 200px; }
+.length { gap: 6px 20px; align-items: center; margin-bottom: 10px; color: var(--dim); font-size: 14px; }
+.length label { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 16px; color: var(--text); cursor: pointer; }
+.length input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+#newForm .grow { flex-basis: 100%; }
+#newBtcBtn { color: #2b1700; background: #f7a03c; border-color: #f7a03c; }
+#newEthBtn { color: #1d0f3d; background: #b79cff; border-color: #b79cff; }
+.coin { padding: 1px 8px; font-size: 12px; border-radius: 99px; white-space: nowrap; color: var(--dim); border: 1px solid var(--line); }
+.coin.btc { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
+.coin.eth { color: light-dark(#4b2fa3, #cbb8ff); background: light-dark(#ece5ff, #2d2350); border-color: transparent; }
+.many { margin-top: 12px; }
+.many label { margin: 0; }
+.warn { margin: 12px 0 0; padding: 10px 14px; background: var(--warn-bg); color: var(--warn); border-radius: 10px; }
+#list { list-style: none; margin: 16px 0 12px; padding: 0; }
+#list li { padding: 14px 16px; margin-bottom: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+#list button { padding: 5px 11px; font-size: 14px; }
+.info { margin-bottom: 10px; overflow-wrap: anywhere; }
+.address { display: block; font: 14px/1.5 ui-monospace, Consolas, monospace; color: var(--dim); overflow-wrap: anywhere; }
+.pending { display: block; }
+footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); }
+dialog { width: min(520px, calc(100vw - 32px)); padding: 24px; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+dialog h2 { overflow-wrap: anywhere; }
+dialog > .dim { margin: 16px 0 0; }
+#words { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin: 0 0 16px; padding: 0; list-style-position: inside; font: 16px/1.4 ui-monospace, Consolas, monospace; }
+#words li { padding: 8px 10px; background: var(--bg); border-radius: 8px; }
+#revealAddress { margin-bottom: 12px; }

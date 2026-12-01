@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>WalletMaker: make crypto wallets on your own computer</title>
+  <meta name="description" content="Free, open source. Makes Solana, Bitcoin and Ethereum wallets on your own computer, with no account, no tracking and no networking code.">
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a class="brand" href="./"><img src="images/icon.png" alt="" width="36" height="36">WalletMaker</a>
+    <nav aria-label="Main">
+      <a href="#safety">Safety</a>
+      <a href="#verify">Check your download</a>
+      <a href="https://github.com/ForMyDogs-desgin/walletmaker">Source code</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div>
+        <h1>Make crypto wallets on your own computer</h1>
+        <p class="lead">WalletMaker creates new Solana, Bitcoin and Ethereum wallets offline. Each one gets its own seed phrase that you keep. Free and open source.</p>
+        <p class="actions">
+          <a class="button" href="https://github.com/ForMyDogs-desgin/walletmaker/releases/latest/download/walletmaker-windows-1.6.0.zip">Download for Windows</a>
+          <span class="button off">Chrome extension: coming soon</span>
+        </p>
+        <p class="small">Version 1.6.0, 87 KB. Windows 10 (version 2004 or later) and Windows 11. Nothing to install.</p>
+        <p class="notice"><strong>New, and not independently reviewed.</strong> No outside security expert has checked the code yet. Start with test amounts, and see <a href="#safety">what to know first</a>.</p>
+      </div>
+      <img class="shot" src="images/app.png" width="800" height="820" alt="The WalletMaker window, with buttons to make a Solana, Bitcoin or Ethereum wallet and three new wallets in the list.">
+    </section>
+
+    <section class="wrap">
+      <h2>Three coins, kept separate</h2>
+      <ul class="cards">
+        <li class="sol"><h3>Solana</h3><p>Standard addresses, on the same path as Phantom.</p></li>
+        <li class="btc"><h3>Bitcoin</h3><p>Native SegWit addresses (BIP84) that start with <code>bc1q</code>.</p></li>
+        <li class="eth"><h3>Ethereum</h3><p>Addresses that start with <code>0x</code>, on the same path as MetaMask.</p></li>
+      </ul>
+      <p>Every wallet has a new 12 or 24 word seed phrase of its own. Make one, or up to 100 at a time.</p>
+    </section>
+
+    <section class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Make a wallet</h3><p>Your computer's secure random generator picks the words. Nothing is sent anywhere.</p></li>
+        <li><h3>Save it</h3><p>Save to a text file, ideally on a USB drive, or write the words on paper. The address stays hidden until you do, so you can't send money to a wallet you're about to lose.</p></li>
+        <li><h3>Import and test it</h3><p>Enter the phrase in a wallet app, check that it shows the same address, and send a small amount in and back out.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap two">
+      <div>
+        <h2>What it leaves out</h2>
+        <ul class="ticks">
+          <li>No account, ads, tracking or analytics</li>
+          <li>No networking code in the Windows app</li>
+          <li>Nothing kept after you close it</li>
+          <li>No outside code in either version</li>
+          <li>No balances, trading or access to your money</li>
+        </ul>
+      </div>
+      <div id="safety">
+        <h2>Know this first</h2>
+        <ul class="warns">
+          <li><strong>The saved file is not encrypted.</strong> Anyone or any program that reads it can take everything in those wallets. Keep it offline.</li>
+          <li><strong>Nobody can recover a lost phrase,</strong> including the developer.</li>
+          <li><strong>Malware can see what you see.</strong> Don't make wallets on a computer you don't trust.</li>
+          <li><strong>For savings, use a hardware wallet</strong> that makes its own phrase.</li>
+          <li><strong>Never type a seed phrase into a website.</strong> This site will never ask for one, and neither will the developer.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap" id="verify">
+      <h2>Check your download</h2>
+      <p>Download WalletMaker only from this page or <a href="https://github.com/ForMyDogs-desgin/walletmaker/releases">its GitHub releases</a>. Copies from anywhere else could be changed to steal phrases.</p>
+      <p>Windows may say <strong>"Windows protected your PC"</strong> because the app isn't signed yet. Before you continue, make sure your copy is the real one. Right-click the folder your download is in, choose <strong>Open in Terminal</strong>, and run:</p>
+      <pre tabindex="0"><code>Get-FileHash walletmaker-windows-1.6.0.zip</code></pre>
+      <p>The answer must be exactly this. If it isn't, delete the file.</p>
+      <pre tabindex="0"><code>1B9CB7F3E67DDB1CA7DB677FE5A12760AC8597B62A4E08EB0DF8B4F07010A646</code></pre>
+      <p class="small">This proves your copy matches the one published here. You can also read the <a href="https://github.com/ForMyDogs-desgin/walletmaker">source code</a> and build the app yourself.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p><a href="https://github.com/ForMyDogs-desgin/walletmaker">Source code</a> <a href="privacy.html">Privacy policy</a> <a href="https://github.com/ForMyDogs-desgin/walletmaker/issues">Report a problem</a></p>
+    <p class="small">Free and unofficial. Not affiliated with or endorsed by any blockchain, foundation or wallet company. It comes with no warranty, and you use it at your own risk. Product names belong to their owners.</p>
+  </footer>
+</body>
+</html>

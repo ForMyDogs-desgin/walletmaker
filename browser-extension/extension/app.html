@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WalletMaker</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>WalletMaker</h1>
+
+    <section id="intro">
+      <h2>Before you start</h2>
+      <ul class="points">
+        <li><strong>Wallets are made on this computer.</strong> Your seed phrases and addresses are never sent anywhere.</li>
+        <li><strong>Nothing is kept.</strong> Closing this tab erases the wallets in it. The only copy is the file you save or the words you write down.</li>
+        <li><strong>The saved file is not encrypted.</strong> Anyone or any program that reads it can take everything in those wallets. Keep it offline, such as on a USB drive.</li>
+        <li><strong>Nobody can recover a lost phrase.</strong> There is no account, password or reset.</li>
+      </ul>
+      <button id="startBtn" type="button" disabled>I understand, start</button>
+    </section>
+
+    <section id="home" hidden>
+      <p id="status" role="status" aria-live="polite"></p>
+      <div class="row length" role="radiogroup" aria-label="Seed phrase length">
+        <span>Seed phrase:</span>
+        <label><input type="radio" name="words" value="12" autocomplete="off" checked> 12 words</label>
+        <label><input type="radio" name="words" value="24" autocomplete="off"> 24 words</label>
+      </div>
+      <form id="newForm" class="row">
+        <label class="grow">Name (optional)<input id="newName" type="text" maxlength="40" autocomplete="off"></label>
+        <button type="submit">New Solana wallet</button>
+        <button id="newBtcBtn" type="button">New Bitcoin wallet</button>
+        <button id="newEthBtn" type="button">New Ethereum wallet</button>
+        <button id="saveBtn" type="button">Save to text file</button>
+      </form>
+      <form id="manyForm" class="row many">
+        <label>Make many at once (1 to 100)<input id="manyCount" type="number" min="1" max="100" step="1" value="10" required></label>
+        <button type="submit" class="plain">Make Solana wallets</button>
+        <button id="manyBtcBtn" type="button" class="plain">Make Bitcoin wallets</button>
+        <button id="manyEthBtn" type="button" class="plain">Make Ethereum wallets</button>
+      </form>
+      <p id="unsaved" class="warn" hidden></p>
+      <ul id="list"></ul>
+      <p id="empty">No wallets yet. Use the buttons above to make one or many.</p>
+      <button id="clearBtn" type="button" class="plain" hidden>Clear this list</button>
+    </section>
+
+    <footer class="dim">
+      Free and unofficial. Not affiliated with or endorsed by any blockchain, foundation or wallet company. Use at your own risk, and test with a small amount first.
+    </footer>
+  </main>
+
+  <template id="walletRow">
+    <li>
+      <div class="info">
+        <strong class="name"></strong> <span class="coin"></span>
+        <code class="address"></code>
+        <span class="pending dim">Save it or write it down to see its address.</span>
+      </div>
+      <div class="row">
+        <button type="button" class="plain copy">Copy address</button>
+        <button type="button" class="plain reveal">Show seed phrase</button>
+      </div>
+    </li>
+  </template>
+
+  <dialog id="revealDlg" aria-labelledby="revealTitle">
+    <h2 id="revealTitle"></h2>
+    <ol id="words"></ol>
+    <div id="writeDown">
+      <p>Write these words down in this order. Make sure nobody can see your screen and nothing is recording it.</p>
+      <div class="row">
+        <button id="wroteBtn" type="button">I wrote them all down</button>
+        <button type="button" class="plain" data-close>Not yet</button>
+      </div>
+    </div>
+    <div id="useIt">
+      <p id="useText"></p>
+      <code id="revealAddress" class="address"></code>
+      <div class="row"><button type="button" data-close>Done</button></div>
+    </div>
+    <p class="dim">Never enter these words on a website or send them to anyone. They hide again in <span id="hideMinutes">2</span> minutes.</p>
+  </dialog>
+
+  <dialog id="clearDlg" aria-labelledby="clearTitle">
+    <h2 id="clearTitle">Clear this list?</h2>
+    <p id="clearText"></p>
+    <div class="row">
+      <button id="clearYes" type="button" class="danger">Clear</button>
+      <button type="button" class="plain" data-close>Cancel</button>
+    </div>
+  </dialog>
+</body>
+</html>
